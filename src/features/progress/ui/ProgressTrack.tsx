@@ -19,10 +19,10 @@ export function ProgressTrack({ chapters, milestones, active, enter, viewSheet, 
           {finished ? <Check size={17} aria-label="已开启" /> : !unlocked ? <LockKeyhole size={16} aria-label="待开启" /> : null}
         </button>
         {finished && <button className="view-proof" type="button" aria-pressed={reviewing === chapter.id} onClick={() => viewSheet(reviewing === chapter.id ? null : chapter.id)}>
-          {reviewing === chapter.id ? '回到试印纸' : '查看过关样张'}
+          {reviewing === chapter.id ? '回到当前纸样' : '查看过关样张'}
         </button>}
       </div>;
     })}</div>
-    {blocked && <p className="note">换关前先拆版，让字块回到字箱。</p>}
+    {blocked && <p className="note">换关前先拆版，让字块回到字箱；已收起的垫片图仍留在案上。</p>}
   </section>;
 }

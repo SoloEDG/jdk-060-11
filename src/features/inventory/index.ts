@@ -1,2 +1,2 @@
-export { sorts, getSort } from './model/case';
+export { sorts, getSort, getSortSpec, sortSpecs, sameWidthSorts, heightStep } from './model/case';
 export { SortCase } from './ui/SortCase';

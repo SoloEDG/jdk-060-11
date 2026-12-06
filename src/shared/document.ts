@@ -1,13 +1,32 @@
 export const slotCount = 4;
 export type Turn = 0 | 1 | 2 | 3;
 export type Sort = { id: string; glyph: string };
-export type Placement = { sortId: string; turn: Turn };
+export type Placement = { sortId: string; turn: Turn; pad: number };
 export type Plate = readonly (Placement | null)[];
 export type Ink = 'carbon' | 'cinnabar';
-export type Mark = { glyph: string; turn: Turn; sortId: string; sourceSlot: number };
+export type ContactStatus = 'lifted' | 'faint' | 'clear' | 'spread' | 'over';
+export type Mark = {
+  glyph: string;
+  turn: Turn;
+  sortId: string;
+  sourceSlot: number;
+  pad: number;
+  height: number;
+  width: number;
+  depth: number;
+  force: number;
+  area: number;
+  low: number;
+  high: number;
+  readableMin: number;
+  legibleMax: number;
+  indentLimit: number;
+  status: ContactStatus;
+};
 export type Impression = {
   marks: readonly (Mark | null)[];
   pressure: number;
+  load: number;
   ink: Ink;
   grade: 'faint' | 'clear' | 'spread';
 };
@@ -16,3 +35,41 @@ export type Chapter = {
   answer: string; unlocked: string;
 };
 export type Milestone = { chapterId: string; sheet: Impression };
+export type ChartSlot = {
+  slot: number;
+  glyph: string;
+  sortId: string;
+  pad: number;
+  turn: Turn;
+  height: number;
+  width: number;
+  depth: number;
+  force: number;
+  area: number;
+  low: number;
+  high: number;
+  readableMin: number;
+  legibleMax: number;
+  indentLimit: number;
+  status: ContactStatus;
+  position: 'edge' | 'middle';
+};
+export type PadChart = {
+  pressure: number;
+  load: number;
+  tilt: number;
+  slots: readonly ChartSlot[];
+};
+export type StoredTemplate = {
+  id: string;
+  chapterId: string;
+  pressure: number;
+  minPressure: number;
+  maxPressure: number;
+  slots: readonly ChartSlot[];
+  pads: readonly number[];
+  glyphs: readonly (string | null)[];
+  sortIds: readonly (string | null)[];
+  turns: readonly Turn[];
+  version: 2;
+};
